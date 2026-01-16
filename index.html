@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSight AI - Advanced Investment Research Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #047857;
+            --accent-color: #10b981;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #3b82f6;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .brand-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .brand-text p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Main Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .nav-section {
+            margin-bottom: 30px;
+        }
+        
+        .nav-section h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #64748b;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            color: #475569;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.1));
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .quick-stats {
+            background: linear-gradient(135deg, #f0f9ff, #f0fdf4);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Main Content */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(5, 150, 105, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(5, 150, 105, 0.1);
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .card-change {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .positive {
+            color: var(--success-color);
+        }
+        
+        .negative {
+            color: var(--danger-color);
+        }
+        
+        /* Company Grid */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .company-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 16px rgba(5, 150, 105, 0.1);
+        }
+        
+        .company-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.05), rgba(16, 185, 129, 0.05));
+        }
+        
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .company-info h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .company-ticker {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .company-price {
+            text-align: right;
+        }
+        
+        .current-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .company-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .metric {
+            text-align: center;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .metric-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        /* Report Panel */
+        .report-panel {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: none;
+        }
+        
+        .report-panel.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .report-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+        }
+        
+        .report-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .report-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .report-meta {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .report-content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .section-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .insight-card {
+            background: #f8fafc;
+            border-radius: var(--radius);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .insight-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .insight-card p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .sentiment-chart {
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalSlide 0.3s ease-out;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            background: #f8fafc;
+            border-radius: 0 0 var(--radius) var(--radius);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 18px 25px;
+            background: var(--success-color);
+            color: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1100;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+        
+        .toast.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding: 30px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo">
+                    <i class="fas fa-chart-network"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>FinSight AI</h1>
+                    <p>Advanced Investment Research Platform • Phase 2 RAG System</p>
+                </div>
+            </div>
+            <div class="user-area">
+                <div class="notification">
+                    <i class="fas fa-bell fa-lg" style="color: #64748b;"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">SR</div>
+                    <div>
+                        <div style="font-weight: 600;">Sarah Robinson</div>
+                        <div style="font-size: 12px; color: #64748b;">Senior Analyst</div>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-section">
+                    <h3><i class="fas fa-compass"></i> Navigation</h3>
+                    <div class="nav-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-search-dollar"></i>
+                        <span>Research Center</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-database"></i>
+                        <span>Data Sources</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-file-export"></i>
+                        <span>Reports</span>
+                    </div>
+                </nav>
+                
+                <nav class="nav-section">
+                    <h3><i class="fas fa-cog"></i> System</h3>
+                    <div class="nav-item">
+                        <i class="fas fa-robot"></i>
+                        <span>RAG Settings</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Data Sync</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security</span>
+                    </div>
+                </nav>
+                
+                <div class="quick-stats">
+                    <h3 style="margin-bottom: 20px;">System Status</h3>
+                    <div class="stat-item">
+                        <span>Vector DB</span>
+                        <span class="positive">Online</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>LLM API</span>
+                        <span class="positive">Connected</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>SEC Sync</span>
+                        <span class="warning">Syncing</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Last Update</span>
+                        <span>15 min ago</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="content">
+                <!-- Search and Actions -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search company, ticker, or sector...">
+                        <button class="btn btn-primary" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                        <button class="btn btn-outline" id="advancedBtn">
+                            <i class="fas fa-sliders-h"></i> Advanced
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Companies Tracked</h3>
+                        <div class="card-value">48</div>
+                        <div class="card-change positive">+12 this month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Documents Analyzed</h3>
+                        <div class="card-value">1,247</div>
+                        <div class="card-change positive">+124 today</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>RAG Queries</h3>
+                        <div class="card-value">3,892</div>
+                        <div class="card-change positive">97.3% accuracy</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Avg. Return</h3>
+                        <div class="card-value">+18.4%</div>
+                        <div class="card-change positive">+2.1% vs benchmark</div>
+                    </div>
+                </div>
+                
+                <!-- Company Grid -->
+                <div class="section-header">
+                    <h3><i class="fas fa-star"></i> Top Research Picks</h3>
+                    <button class="btn btn-outline" id="viewAllBtn">
+                        <i class="fas fa-eye"></i> View All
+                    </button>
+                </div>
+                
+                <div class="company-grid" id="companyGrid">
+                    <!-- Company cards will be populated by JavaScript -->
+                </div>
+                
+                <!-- Report Panel -->
+                <div class="report-panel" id="reportPanel">
+                    <div class="report-header">
+                        <div class="report-title">
+                            <h2 id="reportCompanyName">Microsoft Corporation (MSFT) - Comprehensive Analysis</h2>
+                            <div class="report-actions">
+                                <button class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;" id="exportBtn">
+                                    <i class="fas fa-file-export"></i> Export
+                                </button>
+                                <button class="btn btn-primary" style="background: white; color: var(--primary-color);" id="refreshReportBtn">
+                                    <i class="fas fa-sync-alt"></i> Refresh Analysis
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Generated: <span id="reportDate">June 18, 2023</span></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-database"></i>
+                                <span>Sources: <span id="reportSources">32 documents</span></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Analysis Time: <span id="analysisTime">2.4 seconds</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-content">
+                        <!-- Executive Summary -->
+                        <div class="section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-chart-pie"></i> Executive Summary</h3>
+                                <span class="positive" style="font-weight: 600; font-size: 18px;">BUY Rating</span>
+                            </div>
+                            <div class="insight-grid">
+                                <div class="insight-card">
+                                    <h4>Investment Thesis</h4>
+                                    <p>Microsoft demonstrates robust growth across cloud, AI, and enterprise software segments. Azure continues to gain market share while AI integration across product suite creates significant competitive advantage.</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Key Catalyst</h4>
+                                    <p>Accelerated enterprise AI adoption and Azure OpenAI Service integration driving unprecedented cloud demand. GitHub Copilot monetization represents new revenue stream.</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Valuation</h4>
+                                    <p>Trading at 28.5x forward P/E, premium justified by growth trajectory and market position. Price target of $380 implies 10.2% upside from current levels.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Financial Analysis -->
+                        <div class="section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-calculator"></i> Financial Analysis</h3>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Current</th>
+                                        <th>YoY Change</th>
+                                        <th>Industry Avg</th>
+                                        <th>Assessment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Revenue Growth</td>
+                                        <td>+17.2%</td>
+                                        <td class="positive">+3.4%</td>
+                                        <td>+9.8%</td>
+                                        <td class="positive">Outperforming</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Operating Margin</td>
+                                        <td>41.5%</td>
+                                        <td class="positive">+2.1%</td>
+                                        <td>25.3%</td>
+                                        <td class="positive">Excellent</td>
+                                    </tr>
+                                    <tr>
+                                        <td>FCF Yield</td>
+                                        <td>4.2%</td>
+                                        <td class="positive">+0.8%</td>
+                                        <td>3.1%</td>
+                                        <td class="positive">Strong</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ROIC</td>
+                                        <td>26.8%</td>
+                                        <td class="positive">+3.2%</td>
+                                        <td>15.4%</td>
+                                        <td class="positive">Superior</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- AI-Powered Insights -->
+                        <div class="section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-robot"></i> AI-Powered Insights</h3>
+                            </div>
+                            <div class="insight-grid">
+                                <div class="insight-card">
+                                    <h4>Sentiment Analysis</h4>
+                                    <p>Earnings call transcripts show 87% positive sentiment, highest in 8 quarters. Management confidence in AI integration and cloud growth.</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Risk Assessment</h4>
+                                    <p>RAG analysis identifies regulatory scrutiny as primary risk. EU antitrust investigations ongoing. Limited exposure to consumer cyclical weakness.</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Competitive Position</h4>
+                                    <p>AI analysis of market positioning shows widening moat in enterprise cloud. Azure gaining 200 bps market share quarterly against AWS.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Sources -->
+                        <div class="section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-file-contract"></i> RAG Processed Documents</h3>
+                            </div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 8px 16px; border-radius: 20px; font-size: 14px;">10-K Annual Report</span>
+                                <span style="background: #dcfce7; color: #166534; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Q2 2023 10-Q</span>
+                                <span style="background: #fef3c7; color: #92400e; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Earnings Transcript</span>
+                                <span style="background: #e0e7ff; color: #3730a3; padding: 8px 16px; border-radius: 20px; font-size: 14px;">Investor Presentation</span>
+                                <span style="background: #fce7f3; color: #9d174d; padding: 8px 16px; border-radius: 20px; font-size: 14px;">8-K Filings (3)</span>
+                            </div>
+                            <p style="margin-top: 20px; color: #64748b; font-size: 14px;">
+                                <i class="fas fa-info-circle"></i> All documents processed through Phase 2 RAG pipeline: parsed, chunked, embedded (1536-dim vectors), and indexed in Pinecone vector database.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>FinSight AI • Advanced Investment Research Platform • Phase 2 RAG Implementation</p>
+            <p>Backend deployed on Render • Real-time SEC API ingestion • Vector database updates every 15 minutes</p>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-python"></i>
+                    <span>FastAPI Backend</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    <span>Pinecone Vector DB</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-robot"></i>
+                    <span>GPT-4 RAG Pipeline</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-cloud"></i>
+                    <span>Render Cloud</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- New Analysis Modal -->
+    <div class="modal" id="analysisModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-magic"></i> Generate AI Analysis</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="analysisCompany">Select Company</label>
+                    <select class="form-control" id="analysisCompany">
+                        <option value="MSFT">Microsoft Corporation (MSFT)</option>
+                        <option value="AAPL">Apple Inc. (AAPL)</option>
+                        <option value="NVDA">NVIDIA Corporation (NVDA)</option>
+                        <option value="GOOGL">Alphabet Inc. (GOOGL)</option>
+                        <option value="AMZN">Amazon.com Inc. (AMZN)</option>
+                        <option value="META">Meta Platforms (META)</option>
+                        <option value="TSLA">Tesla Inc. (TSLA)</option>
+                        <option value="JPM">JPMorgan Chase (JPM)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="analysisType">Analysis Type</label>
+                    <select class="form-control" id="analysisType">
+                        <option value="comprehensive">Comprehensive RAG Analysis</option>
+                        <option value="financial">Deep Financial Review</option>
+                        <option value="sentiment">Sentiment & Narrative Analysis</option>
+                        <option value="risk">Risk Assessment</option>
+                        <option value="competitive">Competitive Positioning</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeHorizon">Time Horizon</label>
+                    <select class="form-control" id="timeHorizon">
+                        <option value="latest">Latest Quarter Focus</option>
+                        <option value="annual">Annual Analysis</option>
+                        <option value="multi">Multi-Year Trend Analysis</option>
+                        <option value="forward">Forward-Looking Projection</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ragConfig">RAG Configuration</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                        <div>
+                            <input type="checkbox" id="includeSEC" checked>
+                            <label for="includeSEC" style="display: inline; font-weight: normal;">SEC Filings</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="includeTranscripts" checked>
+                            <label for="includeTranscripts" style="display: inline; font-weight: normal;">Earnings Calls</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="includeNews" checked>
+                            <label for="includeNews" style="display: inline; font-weight: normal;">Financial News</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="includePresentations">
+                            <label for="includePresentations" style="display: inline; font-weight: normal;">Investor Presentations</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAnalysis">Cancel</button>
+                <button class="btn btn-primary" id="runAnalysis">
+                    <i class="fas fa-play-circle"></i> Run RAG Analysis
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Analysis completed successfully!</span>
+    </div>
+
+    <script>
+        // Dummy data for companies
+        const companies = [
+            { id: 1, name: "Microsoft Corporation", ticker: "MSFT", price: 345.05, change: 1.2, marketCap: "2.56T", peRatio: 28.5, sector: "Technology", sentiment: 8.7 },
+            { id: 2, name: "Apple Inc.", ticker: "AAPL", price: 186.68, change: 2.4, marketCap: "2.93T", peRatio: 29.8, sector: "Technology", sentiment: 8.2 },
+            { id: 3, name: "NVIDIA Corporation", ticker: "NVDA", price: 426.92, change: 4.2, marketCap: "1.05T", peRatio: 68.3, sector: "Semiconductors", sentiment: 9.4 },
+            { id: 4, name: "Alphabet Inc.", ticker: "GOOGL", price: 125.78, change: -0.5, marketCap: "1.58T", peRatio: 24.6, sector: "Technology", sentiment: 7.8 },
+            { id: 5, name: "Amazon.com Inc.", ticker: "AMZN", price: 128.45, change: 3.1, marketCap: "1.32T", peRatio: 62.4, sector: "Consumer Cyclical", sentiment: 7.5 },
+            { id: 6, name: "Meta Platforms", ticker: "META", price: 289.33, change: 2.8, marketCap: "743B", peRatio: 31.2, sector: "Technology", sentiment: 8.1 },
+            { id: 7, name: "Tesla Inc.", ticker: "TSLA", price: 246.39, change: -1.8, marketCap: "782B", peRatio: 48.9, sector: "Automotive", sentiment: 6.9 },
+            { id: 8, name: "JPMorgan Chase", ticker: "JPM", price: 143.67, change: 0.9, marketCap: "415B", peRatio: 10.8, sector: "Financial Services", sentiment: 7.2 }
+        ];
+        
+        let selectedCompanyId = 1;
+        
+        // DOM Elements
+        const companyGrid = document.getElementById('companyGrid');
+        const reportPanel = document.getElementById('reportPanel');
+        const searchBtn = document.getElementById('searchBtn');
+        const advancedBtn = document.getElementById('advancedBtn');
+        const viewAllBtn = document.getElementById('viewAllBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const refreshReportBtn = document.getElementById('refreshReportBtn');
+        
+        // Modal elements
+        const analysisModal = document.getElementById('analysisModal');
+        const runAnalysisBtn = document.getElementById('runAnalysis');
+        const cancelAnalysisBtn = document.getElementById('cancelAnalysis');
+        
+        // Toast
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Initialize company grid
+        function renderCompanyGrid() {
+            companyGrid.innerHTML = '';
+            
+            companies.forEach(company => {
+                const companyCard = document.createElement('div');
+                companyCard.className = `company-card ${company.id === selectedCompanyId ? 'selected' : ''}`;
+                companyCard.dataset.id = company.id;
+                
+                const changeClass = company.change >= 0 ? 'positive' : 'negative';
+                const changeSymbol = company.change >= 0 ? '+' : '';
+                
+                companyCard.innerHTML = `
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h4>${company.name}</h4>
+                            <div class="company-ticker">${company.ticker} • ${company.sector}</div>
+                        </div>
+                        <div class="company-price">
+                            <div class="current-price">$${company.price.toFixed(2)}</div>
+                            <div class="${changeClass}">${changeSymbol}${company.change.toFixed(1)}%</div>
+                        </div>
+                    </div>
+                    <div class="company-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Market Cap</div>
+                            <div class="metric-value">${company.marketCap}</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">P/E Ratio</div>
+                            <div class="metric-value">${company.peRatio}</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Sentiment</div>
+                            <div class="metric-value">${company.sentiment}/10</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Rating</div>
+                            <div class="metric-value ${company.sentiment >= 8 ? 'positive' : company.sentiment >= 6 ? 'warning' : 'negative'}">
+                                ${company.sentiment >= 8 ? 'BUY' : company.sentiment >= 6 ? 'HOLD' : 'SELL'}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px;" onclick="analyzeCompany(${company.id})">
+                            <i class="fas fa-robot"></i> AI Analyze
+                        </button>
+                        <button class="btn btn-outline" style="padding: 8px 16px; font-size: 14px;" onclick="quickView(${company.id})">
+                            <i class="fas fa-eye"></i> Quick View
+                        </button>
+                    </div>
+                `;
+                
+                companyCard.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        selectedCompanyId = company.id;
+                        showReportPanel(company);
+                        renderCompanyGrid();
+                    }
+                });
+                
+                companyGrid.appendChild(companyCard);
+            });
+        }
+        
+        // Show report panel for selected company
+        function showReportPanel(company) {
+            // Update report header
+            document.getElementById('reportCompanyName').textContent = `${company.name} (${company.ticker}) - Comprehensive Analysis`;
+            
+            // Update metrics based on company
+            const reportDates = ['June 18, 2023', 'June 17, 2023', 'June 16, 2023', 'June 15, 2023', 'June 14, 2023', 'June 13, 2023', 'June 12, 2023', 'June 11, 2023'];
+            const sourceCounts = [32, 24, 28, 26, 30, 22, 29, 21];
+            const analysisTimes = ['2.4 seconds', '1.8 seconds', '3.1 seconds', '2.7 seconds', '2.9 seconds', '2.1 seconds', '3.4 seconds', '1.9 seconds'];
+            
+            const companyIndex = company.id - 1;
+            
+            document.getElementById('reportDate').textContent = reportDates[companyIndex];
+            document.getElementById('reportSources').textContent = `${sourceCounts[companyIndex]} documents`;
+            document.getElementById('analysisTime').textContent = analysisTimes[companyIndex];
+            
+            // Show the report panel
+            reportPanel.classList.add('active');
+            
+            // Scroll to report panel
+            setTimeout(() => {
+                reportPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+        
+        // Analyze company with AI
+        function analyzeCompany(companyId) {
+            event.stopPropagation();
+            
+            const company = companies.find(c => c.id === companyId);
+            if (!company) return;
+            
+            // Set the company in the modal
+            document.getElementById('analysisCompany').value = company.ticker;
+            
+            // Show modal
+            analysisModal.classList.add('active');
+        }
+        
+        // Quick view function
+        function quickView(companyId) {
+            event.stopPropagation();
+            
+            const company = companies.find(c => c.id === companyId);
+            if (!company) return;
+            
+            selectedCompanyId = company.id;
+            showReportPanel(company);
+            renderCompanyGrid();
+            
+            showToast(`Loading ${company.name} analysis...`, 'info');
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            
+            const colors = {
+                success: '#10b981',
+                warning: '#f59e0b',
+                danger: '#ef4444',
+                info: '#3b82f6'
+            };
+            
+            toast.style.backgroundColor = colors[type] || colors.success;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+        
+        // Initialize the application
+        function init() {
+            renderCompanyGrid();
+            
+            // Set current date
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            
+            // Event listeners
+            searchBtn.addEventListener('click', () => {
+                const searchInput = document.querySelector('.search-input');
+                showToast(`Searching for "${searchInput.value}"...`, 'info');
+            });
+            
+            advancedBtn.addEventListener('click', () => {
+                analyzeCompany(selectedCompanyId);
+            });
+            
+            viewAllBtn.addEventListener('click', () => {
+                showToast('Loading all tracked companies...', 'info');
+            });
+            
+            exportBtn.addEventListener('click', () => {
+                showToast('Exporting report to PDF format...', 'warning');
+                setTimeout(() => {
+                    showToast('Report exported successfully!', 'success');
+                }, 1500);
+            });
+            
+            refreshReportBtn.addEventListener('click', () => {
+                showToast('Refreshing analysis with latest data...', 'warning');
+                
+                // Simulate RAG refresh
+                setTimeout(() => {
+                    const company = companies.find(c => c.id === selectedCompanyId);
+                    showReportPanel(company);
+                    showToast('Analysis updated with latest RAG results!', 'success');
+                }, 2000);
+            });
+            
+            runAnalysisBtn.addEventListener('click', () => {
+                const companyTicker = document.getElementById('analysisCompany').value;
+                const analysisType = document.getElementById('analysisType').value;
+                const timeHorizon = document.getElementById('timeHorizon').value;
+                
+                // Get RAG configuration
+                const includeSEC = document.getElementById('includeSEC').checked;
+                const includeTranscripts = document.getElementById('includeTranscripts').checked;
+                const includeNews = document.getElementById('includeNews').checked;
+                const includePresentations = document.getElementById('includePresentations').checked;
+                
+                // Close modal
+                analysisModal.classList.remove('active');
+                
+                // Show loading toast
+                showToast(`Running ${analysisType} for ${companyTicker}...`, 'info');
+                
+                // Simulate RAG processing
+                setTimeout(() => {
+                    const company = companies.find(c => c.ticker === companyTicker);
+                    if (company) {
+                        selectedCompanyId = company.id;
+                        showReportPanel(company);
+                        renderCompanyGrid();
+                        
+                        const sourceTypes = [];
+                        if (includeSEC) sourceTypes.push('SEC filings');
+                        if (includeTranscripts) sourceTypes.push('earnings transcripts');
+                        if (includeNews) sourceTypes.push('financial news');
+                        if (includePresentations) sourceTypes.push('investor presentations');
+                        
+                        showToast(`RAG analysis complete! Processed ${sourceTypes.join(', ')}.`, 'success');
+                    }
+                }, 2500);
+            });
+            
+            cancelAnalysisBtn.addEventListener('click', () => {
+                analysisModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            analysisModal.addEventListener('click', (e) => {
+                if (e.target === analysisModal) {
+                    analysisModal.classList.remove('active');
+                }
+            });
+            
+            // Initialize with Microsoft selected
+            const initialCompany = companies.find(c => c.id === selectedCompanyId);
+            showReportPanel(initialCompany);
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
